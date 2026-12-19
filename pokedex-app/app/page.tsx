@@ -4,8 +4,9 @@ import type { Pokemon, PokeApiResponse } from "@/types/pokemon";
 async function getPokemons(): Promise<Pokemon[]> {
   const requetes: Promise<PokeApiResponse>[] = [];
   for (let i = 1; i <= 100; i++) {
+    const apiPokemon = `https://pokeapi.co/api/v2/pokemon/${i}`;
     requetes.push(
-      fetch(`https://pokeapi.co/api/v2/pokemon/${i}`).then(
+      fetch(apiPokemon).then(
         (r) => r.json() as Promise<PokeApiResponse>
       )
     );
